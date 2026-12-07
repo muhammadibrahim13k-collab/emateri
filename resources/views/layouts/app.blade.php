@@ -88,13 +88,25 @@
             box-shadow: 10px 0 35px rgba(67, 24, 255, 0.06);
         }
 
+        .nav-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #8492a6;
+            letter-spacing: 0.4px;
+            margin-bottom: 10px;
+            padding-left: 12px;
+        }
+
         .nav-link {
             color: #5b688a;
             font-weight: 600;
-            padding: 12px 20px;
+            padding: 12px 18px;
             border-radius: 14px;
             margin-bottom: 6px;
             transition: all 0.22s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .nav-link:hover,
@@ -102,7 +114,19 @@
             background: linear-gradient(135deg, #4318ff 0%, #7c3aed 100%);
             color: #ffffff;
             box-shadow: 0 10px 22px rgba(67, 24, 255, 0.26);
-            transform: translateX(2px);
+            transform: translateX(3px);
+        }
+
+        .badge-baru {
+            background: #6366f1;
+            color: #fff;
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .nav-link.active .badge-baru {
+            background: rgba(255, 255, 255, 0.25);
         }
 
         .card-modern {
@@ -118,9 +142,18 @@
         }
 
         .card-modern:hover {
+            transform: translateY(-3px);
             box-shadow:
-                0 20px 44px rgba(67, 24, 255, 0.10),
+                0 20px 44px rgba(67, 24, 255, 0.12),
                 inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 20px rgba(26, 35, 66, 0.05);
+            border-radius: 50px;
         }
 
         .btn-primary {
@@ -136,6 +169,7 @@
             background: linear-gradient(135deg, #3410db 0%, #5b21b6 100%);
         }
     </style>
+    @stack('styles')
 </head>
 <body>
 <div class="bg-orb orb-1"></div>
@@ -143,45 +177,92 @@
 <div class="bg-orb orb-3"></div>
 
 <div class="d-flex app-shell">
+    <!-- SIDEBAR -->
     <div class="sidebar p-4 d-none d-md-flex flex-column">
-        <div class="d-flex align-items-center mb-5">
-            <div class="bg-primary text-white rounded-3 p-2 me-2 shadow-sm"><i class="bi bi-journal-bookmark-fill fs-4"></i></div>
+        <div class="d-flex align-items-center mb-4">
+            <div class="bg-primary text-white rounded-3 p-2 me-2 shadow-sm">
+                <i class="bi bi-journal-bookmark-fill fs-4"></i>
+            </div>
             <h4 class="fw-bold mb-0 text-dark">E-Materi<span class="text-primary">.</span></h4>
         </div>
+
+        <div class="nav-label">Student-Friendly Navigation</div>
+
         <ul class="nav flex-column">
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                    <i class="bi bi-grid-1x2-fill me-2"></i> Dashboard
+                    <span><i class="bi bi-grid-1x2-fill me-2"></i> Dashboard</span>
+                    @if(request()->routeIs('dashboard')) <i class="bi bi-stars"></i> @endif
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('mapel.*') ? 'active' : '' }}" href="{{ route('mapel.index') }}">
-                    <i class="bi bi-book-half me-2"></i> Mata Pelajaran
+                    <span><i class="bi bi-book-half me-2"></i> Mata Pelajaran</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('materi.*') ? 'active' : '' }}" href="{{ route('materi.index') }}">
-                    <i class="bi bi-folder2-open me-2"></i> Kelola Materi
+                    <span><i class="bi bi-folder2-open me-2"></i> Kelola Materi</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('kuis.*') ? 'active' : '' }}" href="{{ route('kuis.index') }}">
+                    <span><i class="bi bi-check2-square me-2"></i> Tugas & Kuis</span>
+                    <span class="badge-baru">Baru</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('sertifikat.*') ? 'active' : '' }}" href="{{ route('sertifikat.index') }}">
+                    <span><i class="bi bi-award-fill me-2"></i> Sertifikat & Prestasi</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('jadwal.*') ? 'active' : '' }}" href="{{ route('jadwal.index') }}">
+                    <span><i class="bi bi-calendar-week-fill me-2"></i> Jadwal Belajar</span>
                 </a>
             </li>
         </ul>
-        <div class="mt-auto pt-5">
+
+        <div class="mt-auto pt-4">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button class="btn btn-outline-danger w-100 rounded-3 fw-semibold"><i class="bi bi-box-arrow-left me-2"></i> Keluar</button>
+                <button class="btn btn-outline-danger w-100 rounded-3 fw-semibold">
+                    <i class="bi bi-box-arrow-left me-2"></i> Keluar
+                </button>
             </form>
         </div>
     </div>
 
+    <!-- MAIN CONTENT -->
     <div class="flex-grow-1 p-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <!-- Top Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <p class="text-muted small mb-0">Selamat datang</p>
-                <h4 class="fw-bold mb-0">{{ auth()->user()->name }}</h4>
+                <p class="text-muted small mb-0">Selamat datang kembali,</p>
+                <h4 class="fw-bold mb-0">{{ auth()->user()->name ?? 'Muhammad Ibrahim' }}! 👋</h4>
             </div>
-            <span class="badge bg-white text-dark shadow-sm px-3 py-2 rounded-pill border">
-                <i class="bi bi-person-circle text-primary me-1"></i> Dosen Pengajar: Ahmad Zaki, M.Kom
-            </span>
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <!-- Streak Badge -->
+                <div class="glass-pill px-3 py-2 d-flex align-items-center gap-2 small fw-bold">
+                    <span>🔥</span> 5 Hari Beruntun
+                </div>
+
+                <!-- Lonceng Notifikasi -->
+                <button class="glass-pill border-0 position-relative d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" title="1 Materi Baru">
+                    <i class="bi bi-bell-fill text-primary"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">1</span>
+                </button>
+
+                <!-- Dosen Pengajar -->
+                <div class="glass-pill px-3 py-1 d-flex align-items-center gap-2">
+                    <img src="https://ui-avatars.com/api/?name=Ahmad+Zaki&background=4318ff&color=fff" class="rounded-circle" width="30" height="30" alt="Dosen">
+                    <div style="line-height: 1.15;">
+                        <div class="text-muted" style="font-size: 0.68rem;">Dosen Pengajar:</div>
+                        <div class="fw-bold" style="font-size: 0.8rem;">Ahmad Zaki, M.Kom</div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         @if(session('success'))
@@ -196,6 +277,7 @@
         @yield('content')
     </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 @stack('scripts')
 </body>

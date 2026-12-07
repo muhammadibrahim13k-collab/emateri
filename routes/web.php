@@ -22,4 +22,9 @@ Route::middleware('auth')->group(function () {
     // Modul CRUD 2: Materi Pembelajaran + PDF
     Route::get('/materi/cetak-pdf', [MateriController::class, 'cetakPdf'])->name('materi.pdf');
     Route::resource('materi', MateriController::class);
+
+    // Fitur Interaktif Siswa: Tugas & Kuis, Sertifikat, Jadwal Belajar
+    Route::view('/tugas-kuis', 'fitur.kuis')->name('kuis.index');
+    Route::view('/sertifikat', 'fitur.sertifikat')->name('sertifikat.index');
+    Route::view('/jadwal-belajar', 'fitur.jadwal')->name('jadwal.index');
 });
